@@ -4132,7 +4132,7 @@ for (const vertical of [false, true])
           let lost = true;
           mock.getConnectionState = async () => {
             const state = await read();
-            if (!lost) return state;
+            if (!lost) return failure === 'native-state' ? { ...state, session: 'restarted-native' } : state;
             lost = false;
             if (failure === 'surface') return { ...state, surfaces: { horizontal: false, vertical: false } };
             mock.sequence = 0;
@@ -4191,7 +4191,18 @@ for (const vertical of [false, true])
         )
         .toBe(true);
       await expect(page.locator('[data-save-count]')).toHaveText('1');
-      await activate(page, failure === 'updates' || failure === 'revision' ? 'Save recovered' : 'Save', true);
+      const label = failure === 'updates' || failure === 'revision' ? 'Save recovered' : 'Save';
+      await expect
+        .poll(() =>
+          page.evaluate((label) => {
+            const latest = Capacitor.registerPlugin<NativeUIMock>('NativeUI').updates.at(-1);
+            return latest?.controls.some((control) =>
+              control.items.some((item) => item.label === label || item.accessibilityLabel === label),
+            );
+          }, label),
+        )
+        .toBe(true);
+      await activate(page, label, true);
       await expect(page.locator('[data-save-count]')).toHaveText('2');
       expect(await page.evaluate(() => (document.querySelector('ion-app') as TestAppElement).nativeUI!.getStatus().state)).toBe('native');
     });
