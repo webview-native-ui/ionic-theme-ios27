@@ -1,22 +1,13 @@
 {
-  "originHash" : "4e4e3e2f3dd22395278c48a90d8152439c15a282e3e553b62bbd1c7ddb5cc928",
+  "originHash" : "15f89a9b3bd5ac4eb3960e2d95bb70858604f71d93643b6eff153cb460e6f825",
   "pins" : [
-    {
-      "identity" : "capacitor-swift-pm",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/ionic-team/capacitor-swift-pm.git",
-      "state" : {
-        "revision" : "0b6882e9a3288342aacf36348e5a94e4f1dd7b13",
-        "version" : "8.5.2"
-      }
-    },
     {
       "identity" : "engine",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/webview-native-ui/engine.git",
       "state" : {
-        "revision" : "1ef951b989bad3ebf874173fa4174dcec97478ba",
-        "version" : "1.0.4"
+        "revision" : "9817d1ef0302b5a09a4aff5b6e67352293176a0f",
+        "version" : "1.0.11"
       }
     }
   ],

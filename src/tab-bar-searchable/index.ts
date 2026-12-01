@@ -11,7 +11,7 @@ import {
   type TabBarSearchableFunction,
   TabBarSearchableType,
 } from '@rdlabo/ionic-theme-utils';
-import { isNativeUI, registerNativeSearch, requestNativeSearch, suspendNativeUI } from '@rdlabo/capacitor-native-ui/integration';
+import { isNativeUI, registerNativeSearch, requestNativeSearch, suspendNativeUI } from '@webview-native-ui/capacitor-plugin/integration';
 import {
   createCloseButtonsAnimation,
   createEffectAnimation,

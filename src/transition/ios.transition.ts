@@ -3,7 +3,7 @@ import { createAnimation } from '@ionic/core/components/index.js';
 import type { Animation } from '@ionic/core/components';
 import type { TransitionOptions } from './index';
 import { getIonPageElement } from './index';
-import { nativeWebViewMetrics } from '@rdlabo/capacitor-native-ui/integration';
+import { nativeWebViewMetrics } from '@webview-native-ui/capacitor-plugin/integration';
 import { withNativeUITransition } from './native-ui';
 
 export { shadow };

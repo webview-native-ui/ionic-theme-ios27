@@ -1,4 +1,4 @@
-import { defineNativeUI, type NativeUIExtension } from '@rdlabo/capacitor-native-ui';
+import { defineNativeUI, type NativeUIExtension } from '@webview-native-ui/capacitor-plugin';
 
 const read: NativeUIExtension['read'] = (element) => ({
   props: { count: Number(element.getAttribute('data-count') ?? 0) },

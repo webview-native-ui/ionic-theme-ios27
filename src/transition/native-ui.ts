@@ -1,6 +1,10 @@
-import type { NativeUITransitionRelease } from '@rdlabo/capacitor-native-ui/integration';
+import type { NativeUITransitionRelease } from '@webview-native-ui/capacitor-plugin/integration';
 import type { Animation } from '@ionic/core/components';
-import { hasNativeUIIntegration, suspendNativeUI, VERTICAL_BARS_TRANSITION_CANCELED } from '@rdlabo/capacitor-native-ui/integration';
+import {
+  hasNativeUIIntegration,
+  suspendNativeUI,
+  VERTICAL_BARS_TRANSITION_CANCELED,
+} from '@webview-native-ui/capacitor-plugin/integration';
 import type { AnimationBuilder } from '@ionic/core/components';
 
 /**

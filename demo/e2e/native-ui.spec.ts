@@ -9,7 +9,7 @@ import type {
   NativeUISnapshot,
   NativeUIPlugin,
   NativeUIConnectionState,
-} from '../node_modules/@rdlabo/capacitor-native-ui/src/native/definitions';
+} from '../node_modules/@webview-native-ui/capacitor-plugin/src/native/definitions';
 import type { NativeUIMockCore, TestAppElement } from './native-ui-mock';
 
 const importer = new NodePackageImporter(resolve(__dirname, '../../'));
@@ -3275,6 +3275,22 @@ for (const edge of [null, 'trailing'] as const) {
     await activate(page, 'Index');
     await expect(segment).toHaveAttribute('data-native-ui-projected', '');
     await expect.poll(async () => (await nativeControls(page)).some((control) => control.kind === 'segment')).toBe(true);
+  });
+
+  test(`rejected tab activation keeps the current page controls (${edge ?? 'horizontal'})`, async ({ page }) => {
+    await page.setViewportSize({ width: 402, height: 874 });
+    await page.addInitScript(() => {
+      document.addEventListener('ionViewDidEnter', (event) => (event.target as HTMLElement).setAttribute('data-test-did-enter', ''), true);
+    });
+    await mockNative(page, false, edge);
+    await page.goto('/main/index/native-ui');
+    if (edge) await page.locator('ion-app').evaluate((element) => element.classList.add('ios-theme-vertical-bars'));
+    await expect(page.locator('app-native-ui')).toHaveAttribute('data-test-did-enter', '');
+    const segment = page.locator('app-native-ui ion-segment');
+    await expect(segment).toHaveAttribute('data-native-ui-projected', '');
+    await page.evaluate(() => {
+      Capacitor.registerPlugin<NativeUIMock>('NativeUI').delay = 150;
+    });
     // Observe the rejected click itself; an unchanged view need not send a new revision.
     const tab = page.locator('ion-tab-button[tab="album"]');
     await tab.evaluate((button) => {
@@ -4129,14 +4145,17 @@ for (const vertical of [false, true])
         if (failure === 'listeners') mock.listeners = {};
         else if (failure === 'native-state' || failure === 'surface') {
           const read = mock.getConnectionState.bind(mock);
-          let lost = true;
+          let lostAt: number | undefined;
           mock.getConnectionState = async () => {
             const state = await read();
-            if (!lost) return state;
-            lost = false;
-            if (failure === 'surface') return { ...state, surfaces: { horizontal: false, vertical: false } };
-            mock.sequence = 0;
-            return { ...state, session: 'restarted-native', revision: 0, sequence: 0 };
+            if (lostAt === undefined) {
+              lostAt = state.revision;
+              if (failure === 'native-state') mock.sequence = 0;
+            }
+            // Native surfaces and revision recover when the plugin receives a fresh update.
+            const recovered = state.revision > lostAt;
+            if (failure === 'surface') return recovered ? state : { ...state, surfaces: { horizontal: false, vertical: false } };
+            return { ...state, session: 'restarted-native', revision: recovered ? state.revision : 0, sequence: mock.sequence };
           };
         } else {
           const update = mock.update.bind(mock);
@@ -4191,7 +4210,18 @@ for (const vertical of [false, true])
         )
         .toBe(true);
       await expect(page.locator('[data-save-count]')).toHaveText('1');
-      await activate(page, failure === 'updates' || failure === 'revision' ? 'Save recovered' : 'Save', true);
+      const label = failure === 'updates' || failure === 'revision' ? 'Save recovered' : 'Save';
+      await expect
+        .poll(() =>
+          page.evaluate((label) => {
+            const latest = Capacitor.registerPlugin<NativeUIMock>('NativeUI').updates.at(-1);
+            return latest?.controls.some((control) =>
+              control.items.some((item) => item.label === label || item.accessibilityLabel === label),
+            );
+          }, label),
+        )
+        .toBe(true);
+      await activate(page, label, true);
       await expect(page.locator('[data-save-count]')).toHaveText('2');
       expect(await page.evaluate(() => (document.querySelector('ion-app') as TestAppElement).nativeUI!.getStatus().state)).toBe('native');
     });

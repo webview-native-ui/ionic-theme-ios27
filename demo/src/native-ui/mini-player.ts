@@ -1,4 +1,4 @@
-import { defineNativeUI } from '@rdlabo/capacitor-native-ui';
+import { defineNativeUI } from '@webview-native-ui/capacitor-plugin';
 
 const props = (element: HTMLElement) => ({
   title: element.getAttribute('data-title') ?? '',

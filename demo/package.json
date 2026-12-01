@@ -33,27 +33,27 @@
     "@angular/platform-browser": "^21.0.0",
     "@angular/platform-browser-dynamic": "^21.0.0",
     "@angular/router": "^21.0.0",
-    "@capacitor/app": "^8.0.0",
-    "@capacitor/core": "^8.0.0",
-    "@capacitor/haptics": "^8.0.0",
-    "@capacitor/ios": "^8.0.0",
-    "@capacitor/keyboard": "^8.0.0",
-    "@capacitor/status-bar": "^8.0.0",
-    "@erkamyaman/capacitor-foldable": "^8.5.0",
+    "@capacitor/app": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/keyboard": "^9.0.0",
+    "@capacitor/status-bar": "^9.0.0",
+    "@erkamyaman/capacitor-foldable": "^9.0.1",
     "@ionic/angular": "^9.0.0",
     "@rdlabo/ionic-theme-ios26": "^9.3.0",
     "@rdlabo/ionic-theme-ios27": "file:..",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0",
-    "@rdlabo/capacitor-native-ui": "2.1.4"
+    "@webview-native-ui/capacitor-plugin": "9.0.0-0"
   },
   "devDependencies": {
     "@angular/build": "^21.0.0",
     "@angular/cli": "^21.0.0",
     "@angular/compiler-cli": "^21.0.0",
     "@angular/language-service": "^21.0.0",
-    "@capacitor/cli": "^8.0.0",
+    "@capacitor/cli": "^9.0.0",
     "@eslint/js": "^9.39.4",
     "@ionic/angular-toolkit": "^12.0.0",
     "@ionic/core": "8.8.19",
@@ -71,7 +71,12 @@
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.61.1",
     "vitest": "^4.0.0",
-    "@webview-native-ui/engine": "1.0.4"
+    "@webview-native-ui/engine": "1.0.11"
   },
-  "description": "An Ionic project"
+  "description": "An Ionic project",
+  "overrides": {
+    "@webview-native-ui/engine": {
+      "@capacitor/core": "$@capacitor/core"
+    }
+  }
 }

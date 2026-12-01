@@ -1,5 +1,5 @@
 import type { registeredEffect } from '../sheets-of-glass/interfaces';
-import { isNativeUI } from '@rdlabo/capacitor-native-ui/integration';
+import { isNativeUI } from '@webview-native-ui/capacitor-plugin/integration';
 
 interface LensRect {
   x: number;

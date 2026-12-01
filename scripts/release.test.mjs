@@ -8,7 +8,7 @@ import { test } from 'node:test';
 
 // Execute the actual workflow publish steps against a fake registry; never publish to npm.
 const workflow = readFileSync(new URL('../.github/workflows/release.yml', import.meta.url), 'utf8');
-const native = '@rdlabo/capacitor-native-ui';
+const native = '@webview-native-ui/capacitor-plugin';
 const theme = '@rdlabo/ionic-theme-ios27';
 
 function runBetaRelease(t, { existing = {}, legacy = false, failTheme = false, conflict = false, arrayIntegrity = false } = {}) {

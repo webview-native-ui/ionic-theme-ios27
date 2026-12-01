@@ -5,9 +5,9 @@ import {
   getNativeSearchBindings,
   registerNativeSearch,
   setNativeUIIntegration,
-} from '@rdlabo/capacitor-native-ui/integration';
+} from '@webview-native-ui/capacitor-plugin/integration';
 import type { Animation } from '@ionic/core';
-import { configureNativeTransition, enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { configureNativeTransition, enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 import { iosTransitionAnimation } from '../node_modules/@rdlabo/ionic-theme-ios27/src/transition/ios.transition';
 
 const fixture = (trackProgress = false) => {

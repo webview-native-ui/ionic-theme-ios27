@@ -4,6 +4,8 @@ title: Theme migration
 
 # Theme migration
 
+For Capacitor 9, install `@webview-native-ui/capacitor-plugin@next` and update imports from `@rdlabo/capacitor-native-ui` to the new package name. Capacitor 8 apps should keep their current theme version and `@rdlabo/capacitor-native-ui@2`.
+
 This guide covers updates to the standalone theme and its Capacitor integration. For Cordova, install the theme separately and follow the [Cordova setup guide](cordova.md).
 
 ## Optional: simplify the setup
