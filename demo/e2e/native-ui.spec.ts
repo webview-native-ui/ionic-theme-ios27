@@ -3275,6 +3275,22 @@ for (const edge of [null, 'trailing'] as const) {
     await activate(page, 'Index');
     await expect(segment).toHaveAttribute('data-native-ui-projected', '');
     await expect.poll(async () => (await nativeControls(page)).some((control) => control.kind === 'segment')).toBe(true);
+  });
+
+  test(`rejected tab activation keeps the current page controls (${edge ?? 'horizontal'})`, async ({ page }) => {
+    await page.setViewportSize({ width: 402, height: 874 });
+    await page.addInitScript(() => {
+      document.addEventListener('ionViewDidEnter', (event) => (event.target as HTMLElement).setAttribute('data-test-did-enter', ''), true);
+    });
+    await mockNative(page, false, edge);
+    await page.goto('/main/index/native-ui');
+    if (edge) await page.locator('ion-app').evaluate((element) => element.classList.add('ios-theme-vertical-bars'));
+    await expect(page.locator('app-native-ui')).toHaveAttribute('data-test-did-enter', '');
+    const segment = page.locator('app-native-ui ion-segment');
+    await expect(segment).toHaveAttribute('data-native-ui-projected', '');
+    await page.evaluate(() => {
+      Capacitor.registerPlugin<NativeUIMock>('NativeUI').delay = 150;
+    });
     // Observe the rejected click itself; an unchanged view need not send a new revision.
     const tab = page.locator('ion-tab-button[tab="album"]');
     await tab.evaluate((button) => {
