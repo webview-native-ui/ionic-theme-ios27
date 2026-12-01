@@ -6,7 +6,6 @@ title: Theme migration
 
 For Capacitor 9, install `@webview-native-ui/capacitor-plugin@next` and update imports from `@rdlabo/capacitor-native-ui` to the new package name. Capacitor 8 apps should keep their current theme version and `@rdlabo/capacitor-native-ui@2`.
 
-
 This guide covers updates to the standalone theme and its Capacitor integration. For Cordova, install the theme separately and follow the [Cordova setup guide](cordova.md).
 
 ## Optional: simplify the setup
@@ -89,7 +88,7 @@ npm install @rdlabo/ionic-theme-ios27@latest
 For applications using device rail geometry or Native UI, update all three packages, including Foldable. They are versioned independently; use compatible versions according to the theme's peer dependency:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27@latest @webview-native-ui/capacitor-plugin@latest @erkamyaman/capacitor-foldable@latest
+npm install @rdlabo/ionic-theme-ios27@latest @rdlabo/capacitor-native-ui@latest @erkamyaman/capacitor-foldable@latest
 ```
 
 The resolver import below supplies layout values without enabling native projection. Theme-only applications without a device rail can skip the device geometry step.
@@ -101,7 +100,7 @@ If your app maps `getBarPlacement()` directly into `setVerticalBarsLayout({ edge
 ```diff
 - import { Foldable, type BarPlacement } from '@erkamyaman/capacitor-foldable';
 + import { Foldable } from '@erkamyaman/capacitor-foldable';
-+ import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
++ import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
  import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 - const applyPlacement = ({ verticalBarEdge, inset }: BarPlacement) =>
@@ -141,8 +140,8 @@ Theme styles and ordinary theme API imports remain supported. If you previously 
 
 | Previous import                           | Replacement                                 |
 | ----------------------------------------- | ------------------------------------------- |
-| `@rdlabo/ionic-theme-ios27/native`        | `@webview-native-ui/capacitor-plugin`               |
-| `@rdlabo/ionic-theme-ios27/vertical-bars` | `@webview-native-ui/capacitor-plugin/vertical-bars` |
+| `@rdlabo/ionic-theme-ios27/native`        | `@rdlabo/capacitor-native-ui`               |
+| `@rdlabo/ionic-theme-ios27/vertical-bars` | `@rdlabo/capacitor-native-ui/vertical-bars` |
 
 Add the native package as a direct application dependency, update imports, rebuild Web assets, and run `npx cap sync ios`. Follow the [Native UI migration guide](https://docs.rdlabo.dev/projects/capacitor-native-ui/docs/migration) for 1.2.1 startup settings and native project changes. Theme-only apps do not need native startup or plugin setup.
 
