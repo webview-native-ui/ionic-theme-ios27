@@ -1,6 +1,5 @@
 #!/bin/sh
 # Prerequisites: npm ci at root and demo, Xcode 27.1+, XcodeGen.
-# The demo includes the Capacitor 8.5 UIScene migration required by SDK 27.
 # Requires an already booted iPhone Duo / iOS 27.1+ Simulator for native rail tests.
 # All generated fixtures stay in /tmp unless VERIFY_ARTIFACTS_DIR is supplied.
 set -eu
@@ -35,7 +34,7 @@ mkdir -p "$artifacts/consumer/www"
 cp "$repo/demo/native-package-fixture/app.js" "$repo/demo/native-package-fixture/capacitor.config.json" "$artifacts/consumer/"
 cp "$repo/demo/native-package-fixture/index.html" "$artifacts/consumer/www/"
 cd "$artifacts/consumer"
-npm install --ignore-scripts "$artifacts/$native_archive" "$artifacts/$theme_archive" @capacitor/core@8.5.2 @capacitor/ios@8.5.2 @capacitor/cli@8.5.2 @ionic/core@8.8.19
+npm install --ignore-scripts "$artifacts/$native_archive" "$artifacts/$theme_archive" @capacitor/core@9.0.0 @capacitor/ios@9.0.0 @capacitor/cli@9.0.0 @ionic/core@8.8.19
 "$repo/demo/node_modules/.bin/esbuild" app.js --bundle --format=esm --outdir=www
 npx cap add ios --packagemanager SPM
 xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
