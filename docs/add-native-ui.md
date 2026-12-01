@@ -18,7 +18,7 @@ The theme and Native UI are versioned independently. Install a Native UI version
 npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable
 ```
 
-Keep the stylesheet from [theme setup](setup.md), which includes Vertical Bars layout. Use Foldable 8.5 or later within version 8. Capacitor's default plugin discovery requires a direct dependency; the copy installed through the theme alone does not register the native plugin.
+Keep the stylesheet from [theme setup](setup.md), which includes Vertical Bars layout. Use Foldable 9.x with Capacitor 9. Capacitor's default plugin discovery requires a direct dependency; the copy installed through the theme alone does not register the native plugin.
 
 ## 2. Enable native controls
 
