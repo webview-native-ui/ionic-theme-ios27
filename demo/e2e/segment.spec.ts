@@ -448,47 +448,37 @@ test('selected short tap completes one press and returns without changing value'
 
 test('selection motion follows native position and deformation milestones', async ({ page }) => {
   const segment = page.locator('app-segment ion-segment').first();
-  await segment.evaluate((el) => {
-    el.style.width = '138px';
-    el.addEventListener(
-      'ionChange',
-      () => {
-        const start = performance.now();
-        const frames: { t: number; x: number; w: number; h: number }[] = [];
-        const sample = () => {
-          const lens = el.querySelector<HTMLElement>('.ios27-segment-lens')!;
-          const outer = el.getBoundingClientRect();
-          const scale = outer.width / el.offsetWidth;
-          const box = lens.getBoundingClientRect();
-          if (!lens.hidden)
-            frames.push({
-              t: performance.now() - start,
-              x: (box.x + box.width / 2 - outer.x) / scale,
-              w: box.width / scale,
-              h: box.height / scale,
-            });
-          if (performance.now() - start < 900) requestAnimationFrame(sample);
-          else el.dataset['frames'] = JSON.stringify(frames);
-        };
-        requestAnimationFrame(sample);
-      },
-      { once: true },
-    );
-  });
+  await segment.evaluate((el) => (el.style.width = '138px'));
   const rest = await segment
     .locator('ion-segment-button')
     .last()
     .evaluate((el) => ({ width: el.clientWidth - 4, height: el.clientHeight }));
   await segment.locator('ion-segment-button').last().tap();
-  await expect(segment).toHaveAttribute('data-frames', /\[/);
-  const frames = JSON.parse((await segment.getAttribute('data-frames'))!) as { t: number; x: number; w: number; h: number }[];
-  // Native deformation is additive. Account for the resting inset of the host context.
-  for (const [time, x, width, height] of [
+  const milestones = [
     [200, 92, 90, 49.5],
     [500, 105, 58, 42.5],
     [700, 103.6, 60.5, 40.4],
-  ]) {
-    const measured = frames.reduce((a, b) => (Math.abs(b.t - time) < Math.abs(a.t - time) ? b : a));
+  ];
+  const lens = segment.locator('.ios27-segment-lens');
+  await expect(lens).toBeVisible();
+  const frames = await lens.evaluate(
+    (el, times) => {
+      const animation = el.getAnimations()[0];
+      animation.pause();
+      const segment = el.closest('ion-segment')!;
+      const outer = segment.getBoundingClientRect();
+      const scale = outer.width / segment.offsetWidth;
+      return times.map((t) => {
+        animation.currentTime = t;
+        const box = el.getBoundingClientRect();
+        return { t, x: (box.x + box.width / 2 - outer.x) / scale, w: box.width / scale, h: box.height / scale };
+      });
+    },
+    milestones.map(([time]) => time),
+  );
+  // Native deformation is additive. Account for the resting inset of the host context.
+  for (const [index, [, x, width, height]] of milestones.entries()) {
+    const measured = frames[index];
     expect(Math.abs(measured.x - x), JSON.stringify(measured)).toBeLessThan(4);
     expect(Math.abs(measured.w - (width + rest.width - 61))).toBeLessThan(5);
     expect(Math.abs(measured.h - (height + rest.height - 40))).toBeLessThan(3);

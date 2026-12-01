@@ -4145,14 +4145,17 @@ for (const vertical of [false, true])
         if (failure === 'listeners') mock.listeners = {};
         else if (failure === 'native-state' || failure === 'surface') {
           const read = mock.getConnectionState.bind(mock);
-          let lost = true;
+          let lostAt: number | undefined;
           mock.getConnectionState = async () => {
             const state = await read();
-            if (!lost) return failure === 'native-state' ? { ...state, session: 'restarted-native' } : state;
-            lost = false;
-            if (failure === 'surface') return { ...state, surfaces: { horizontal: false, vertical: false } };
-            mock.sequence = 0;
-            return { ...state, session: 'restarted-native', revision: 0, sequence: 0 };
+            if (lostAt === undefined) {
+              lostAt = state.revision;
+              if (failure === 'native-state') mock.sequence = 0;
+            }
+            // Native surfaces and revision recover when the plugin receives a fresh update.
+            const recovered = state.revision > lostAt;
+            if (failure === 'surface') return recovered ? state : { ...state, surfaces: { horizontal: false, vertical: false } };
+            return { ...state, session: 'restarted-native', revision: recovered ? state.revision : 0, sequence: mock.sequence };
           };
         } else {
           const update = mock.update.bind(mock);
