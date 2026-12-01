@@ -15,7 +15,7 @@ try {
   ));
   assert.equal(packed.length, 1);
   sourceFiles.forEach((file, index) => assert.equal(readFileSync(file, 'utf8'), originals[index], `${file} changed while packing`));
-  const nativeName = '@rdlabo/capacitor-native-ui';
+  const nativeName = '@webview-native-ui/capacitor-plugin';
   const [archive] = packed;
   const manifest = JSON.parse(execFileSync('tar', ['-xOf', join(dir, archive.filename), 'package/package.json'], { encoding: 'utf8' }));
   const extracted = join(dir, archive.filename + '-extracted');

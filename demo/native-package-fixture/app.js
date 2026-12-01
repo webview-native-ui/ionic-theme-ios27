@@ -14,7 +14,7 @@ import { defineCustomElement as defineFab } from '@ionic/core/components/ion-fab
 import { defineCustomElement as defineFabButton } from '@ionic/core/components/ion-fab-button.js';
 import { defineCustomElement as defineFabList } from '@ionic/core/components/ion-fab-list.js';
 import { iosTransitionAnimation } from '@rdlabo/ionic-theme-ios27';
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 initialize({ mode: 'ios' });
 [
   defineApp,

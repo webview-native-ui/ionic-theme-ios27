@@ -1,7 +1,7 @@
 import { DestroyRef, DOCUMENT, Injectable, inject, signal } from '@angular/core';
 import { Capacitor } from '@capacitor/core';
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 /** Apply reported rail layout; keep manual previews available when no rail is reported. */

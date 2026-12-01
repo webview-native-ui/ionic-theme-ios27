@@ -15,7 +15,7 @@ This guide assumes a Capacitor 8 application with an iOS project. For Cordova, f
 The theme and Native UI are versioned independently. Install a Native UI version compatible with the theme’s declared peer dependency, and install Foldable as a separate application dependency:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27 @rdlabo/capacitor-native-ui @erkamyaman/capacitor-foldable
+npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin @erkamyaman/capacitor-foldable
 ```
 
 Keep the stylesheet from [theme setup](setup.md), which includes Vertical Bars layout. Use Foldable 8.5 or later within version 8. Capacitor's default plugin discovery requires a direct dependency; the copy installed through the theme alone does not register the native plugin.
@@ -25,9 +25,9 @@ Keep the stylesheet from [theme setup](setup.md), which includes Vertical Bars l
 Run once after `ion-app` renders. Ordinary controls and Vertical Bars are enabled by default. Subscribe to device changes before applying the initial layout:
 
 ```ts
-import { enableNativeUI } from '@rdlabo/capacitor-native-ui';
+import { enableNativeUI } from '@webview-native-ui/capacitor-plugin';
 import { Foldable } from '@erkamyaman/capacitor-foldable';
-import { resolveVerticalBarsLayout } from '@rdlabo/capacitor-native-ui/integration';
+import { resolveVerticalBarsLayout } from '@webview-native-ui/capacitor-plugin/integration';
 import { setVerticalBarsLayout } from '@rdlabo/ionic-theme-ios27';
 
 await enableNativeUI();
