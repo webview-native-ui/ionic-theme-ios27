@@ -15,7 +15,7 @@ This guide assumes a Capacitor 9 application with an iOS project. For Cordova, f
 The theme and Native UI are versioned independently. Install a Native UI version compatible with the theme’s declared peer dependency, and install Foldable as a separate application dependency:
 
 ```sh
-npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@next @erkamyaman/capacitor-foldable
+npm install @rdlabo/ionic-theme-ios27 @webview-native-ui/capacitor-plugin@9 @erkamyaman/capacitor-foldable
 ```
 
 Keep the stylesheet from [theme setup](setup.md), which includes Vertical Bars layout. Use Foldable 9.x with Capacitor 9. Capacitor's default plugin discovery requires a direct dependency; the copy installed through the theme alone does not register the native plugin.
