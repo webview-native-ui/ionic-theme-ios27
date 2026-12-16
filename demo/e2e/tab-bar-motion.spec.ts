@@ -285,6 +285,27 @@ test('transfer stretches horizontally before vertically and stays centered verti
   await expect(lens).toBeHidden();
 });
 
+test('holding another tab keeps the lens there after the press transfer', async ({ page }) => {
+  await page.goto('/main/index');
+  const bar = page.locator('ion-tab-bar');
+  await expect(bar).toHaveClass(/ios27-enable-gesture/);
+  const tabs = bar.locator('ion-tab-button');
+  await expect(tabs.first()).toHaveClass(/tab-selected/);
+  await tabs.last().hover();
+  await page.mouse.down();
+  const lens = page.locator('body > ion-tab-button.ion-cloned-element');
+  await expect(lens).toBeVisible();
+  await page.waitForTimeout(1100);
+  // WebKit can paint a paused drag transform even when the DOM reports the correct position.
+  expect(await lens.evaluate((el) => el.getAnimations().some((a) => a.playState === 'paused'))).toBe(false);
+  const held = (await tabs.last().boundingBox())!;
+  const box = (await lens.boundingBox())!;
+  expect(box.x + box.width / 2).toBeCloseTo(held.x + held.width / 2, 0);
+  await page.mouse.up();
+  await expect(tabs.last()).toHaveClass(/tab-selected/);
+  await expect(lens).toBeHidden();
+});
+
 test('drag speed changes lens proportions and stopping rebounds to the held size', async ({ page }) => {
   const peaks: number[] = [];
   for (const delay of [60, 10]) {

@@ -214,13 +214,6 @@ export const registerEffect = (
 
     if (effectTagName === 'ion-tab-button') {
       moveAnimation = createMoveAnimation(effectElement, detail, tabSelectedElement, animationPosition, vertical);
-      moveAnimation.progressStart(
-        true,
-        getStep(
-          animationRect(tabSelectedElement, vertical).left + animationRect(tabSelectedElement, vertical).width / 2,
-          animationPosition,
-        ),
-      );
       tabPressAnimation = createTabBarPressAnimation(
         effectElement,
         tabSelectedElement as HTMLElement,
@@ -262,8 +255,12 @@ export const registerEffect = (
     }
     if (effectTagName === 'ion-tab-button') {
       if (Math.abs(detail.currentX - detail.startX) < 3 && !tabDragging) return;
-      tabDragging = true;
       stopTabPress();
+      // WebKit can repaint a paused drag transform when the press transfer finishes.
+      if (!tabDragging) {
+        moveAnimation.progressStart(true);
+        tabDragging = true;
+      }
       tabPressAnimation = createTabBarDragAnimation(effectElement, targetElement, detail.velocityX, vertical);
       void tabPressAnimation.play();
     } else if (scaleAnimationPromise === undefined) {
