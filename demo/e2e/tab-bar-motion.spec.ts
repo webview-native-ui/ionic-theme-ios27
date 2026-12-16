@@ -285,24 +285,54 @@ test('transfer stretches horizontally before vertically and stays centered verti
   await expect(lens).toBeHidden();
 });
 
-test('holding another tab keeps the lens there after the press transfer', async ({ page }) => {
+test('holding another tab keeps the lens there until release outside the bar', async ({ page }) => {
   await page.goto('/main/index');
   const bar = page.locator('ion-tab-bar');
   await expect(bar).toHaveClass(/ios27-enable-gesture/);
   const tabs = bar.locator('ion-tab-button');
   await expect(tabs.first()).toHaveClass(/tab-selected/);
-  await tabs.last().hover();
+  const target = tabs.nth(1);
+  const start = (await target.boundingBox())!;
+  const x = start.x + start.width / 2;
+  await page.mouse.move(x, start.y + start.height / 2);
   await page.mouse.down();
   const lens = page.locator('body > ion-tab-button.ion-cloned-element');
   await expect(lens).toBeVisible();
-  await page.waitForTimeout(1100);
   // WebKit can paint a paused drag transform even when the DOM reports the correct position.
-  expect(await lens.evaluate((el) => el.getAnimations().some((a) => a.playState === 'paused'))).toBe(false);
-  const held = (await tabs.last().boundingBox())!;
+  const pausedDrag = await lens.evaluate(async (el) => {
+    const moves = el.getAnimations().filter((a) => (a.effect as KeyframeEffect).getKeyframes().some((frame) => frame.transform));
+    await Promise.all(moves.filter((a) => a.playState === 'running').map((a) => a.finished));
+    return moves.some((a) => a.playState === 'paused');
+  });
+  expect(pausedDrag).toBe(false);
+  const held = (await target.boundingBox())!;
   const box = (await lens.boundingBox())!;
   expect(box.x + box.width / 2).toBeCloseTo(held.x + held.width / 2, 0);
+  await page.mouse.move(x, start.y - 100);
   await page.mouse.up();
-  await expect(tabs.last()).toHaveClass(/tab-selected/);
+  await expect(target).toHaveClass(/tab-selected/);
+  await expect(lens).toBeHidden();
+  await expect(bar.locator('.ion-activated')).toHaveCount(0);
+});
+
+test('cancelling a tab press before dragging restores selection and allows another tap', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Touch input injection requires CDP');
+  await page.goto('/main/index');
+  const bar = page.locator('ion-tab-bar');
+  await expect(bar).toHaveClass(/ios27-enable-gesture/);
+  const tabs = bar.locator('ion-tab-button');
+  const box = (await tabs.nth(1).boundingBox())!;
+  const touch = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [touch] });
+  const lens = page.locator('body > ion-tab-button.ion-cloned-element');
+  await expect(lens).toBeVisible();
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] });
+  await expect(lens).toBeHidden();
+  await expect(tabs.first()).toHaveClass(/tab-selected/);
+  await expect(bar.locator('.ion-activated')).toHaveCount(0);
+  await tabs.nth(2).tap();
+  await expect(tabs.nth(2)).toHaveClass(/tab-selected/);
   await expect(lens).toBeHidden();
 });
 
