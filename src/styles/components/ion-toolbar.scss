@@ -128,7 +128,7 @@ ion-toolbar.ios:not(.ios-theme-disabled, .ios26-disabled) {
   ion-back-button {
     margin-inline: 12px;
   }
-  ion-buttons > ion-back-button {
+  ion-buttons ion-back-button {
     margin-inline: 0;
   }
 
