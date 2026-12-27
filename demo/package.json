@@ -71,7 +71,12 @@
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.61.1",
     "vitest": "^4.0.0",
-    "@webview-native-ui/engine": "1.2.0"
+    "@webview-native-ui/engine": "1.2.2"
   },
-  "description": "An Ionic project"
+  "description": "An Ionic project",
+  "overrides": {
+    "@webview-native-ui/capacitor-plugin": {
+      "@webview-native-ui/engine": "$@webview-native-ui/engine"
+    }
+  }
 }
